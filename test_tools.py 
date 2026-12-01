@@ -1,0 +1,28 @@
+from tools import lookup_glossary, read_notes
+
+
+def test_lookup_existing_term():
+    result = lookup_glossary("катастрофизация")
+    assert "катастрофизация" in result.lower()
+    assert "не найден" not in result.lower()
+
+
+def test_lookup_nonexistent_term():
+    result = lookup_glossary("абракадабра")
+    assert "не найден" in result.lower()
+
+
+def test_lookup_case_insensitive():
+    result = lookup_glossary("КАТАСТРОФИЗАЦИЯ")
+    assert "не найден" not in result.lower()
+
+
+def test_read_existing_notes():
+    result = read_notes("definition")
+    assert "не найден" not in result.lower()
+    assert len(result) > 0
+
+
+def test_read_nonexistent_notes():
+    result = read_notes("nonexistent_topic")
+    assert "не найдены" in result.lower()
